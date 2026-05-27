@@ -1,0 +1,21 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual Environment
+venv/
+.env/
+
+# Model Weights
+*.pt
+*.pth
+
+# Dataset
+dataset/
+data/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log

@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>RemoteSense AI Results</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+
+      background:#0f172a;
+
+      color:#e2e8f0;
+
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+      min-height:100vh;
+
+      padding:24px;
+    }
+
+    /* ===================================================== */
+
+    .container{
+
+      max-width:1450px;
+
+      margin:auto;
+    }
+
+    /* ===================================================== */
+
+    .topbar{
+
+      display:flex;
+
+      justify-content:space-between;
+
+      align-items:center;
+
+      margin-bottom:24px;
+
+      flex-wrap:wrap;
+
+      gap:16px;
+    }
+
+    .brand{
+
+      display:flex;
+
+      align-items:center;
+
+      gap:14px;
+    }
+
+    .brand-icon{
+
+      width:48px;
+
+      height:48px;
+
+      border-radius:14px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #2563eb,
+          #7c3aed
+        );
+
+      display:flex;
+
+      align-items:center;
+
+      justify-content:center;
+
+      font-size:20px;
+    }
+
+    .brand-title{
+
+      font-size:24px;
+
+      font-weight:700;
+
+      color:#f8fafc;
+    }
+
+    .brand-sub{
+
+      font-size:13px;
+
+      color:#94a3b8;
+
+      margin-top:3px;
+    }
+
+    .btn{
+
+      padding:10px 18px;
+
+      background:#1e293b;
+
+      border:1px solid #334155;
+
+      border-radius:10px;
+
+      color:#e2e8f0;
+
+      text-decoration:none;
+
+      transition:0.2s;
+    }
+
+    .btn:hover{
+
+      background:#334155;
+    }
+
+    /* ===================================================== */
+
+    .layout{
+
+      display:grid;
+
+      grid-template-columns:1fr 420px;
+
+      gap:24px;
+    }
+
+    @media(max-width:1000px){
+
+      .layout{
+
+        grid-template-columns:1fr;
+      }
+    }
+
+    /* ===================================================== */
+
+    .card{
+
+      background:#1e293b;
+
+      border:1px solid #334155;
+
+      border-radius:18px;
+
+      overflow:hidden;
+    }
+
+    .card-header{
+
+      padding:14px 18px;
+
+      border-bottom:1px solid #334155;
+
+      display:flex;
+
+      justify-content:space-between;
+
+      align-items:center;
+    }
+
+    .card-title{
+
+      font-size:13px;
+
+      font-weight:700;
+
+      color:#94a3b8;
+
+      text-transform:uppercase;
+
+      letter-spacing:0.06em;
+    }
+
+    .badge-wrap{
+
+      display:flex;
+
+      gap:8px;
+    }
+
+    .badge{
+
+      padding:5px 12px;
+
+      border-radius:999px;
+
+      font-size:12px;
+
+      font-weight:600;
+    }
+
+    .blue{
+
+      background:#1e3a5f;
+
+      color:#60a5fa;
+    }
+
+    .purple{
+
+      background:#312e81;
+
+      color:#c4b5fd;
+    }
+
+    /* ===================================================== */
+
+    .annotated-img{
+
+      width:100%;
+
+      display:block;
+
+      background:#111827;
+    }
+
+    /* ===================================================== */
+
+    .right-column{
+
+      display:flex;
+
+      flex-direction:column;
+
+      gap:18px;
+    }
+
+    /* ===================================================== */
+
+    .stats{
+
+      display:grid;
+
+      grid-template-columns:repeat(3,1fr);
+
+      gap:12px;
+    }
+
+    .stat-box{
+
+      background:#111827;
+
+      border-radius:14px;
+
+      padding:16px;
+
+      text-align:center;
+    }
+
+    .stat-number{
+
+      font-size:28px;
+
+      font-weight:700;
+
+      color:#f8fafc;
+    }
+
+    .stat-label{
+
+      margin-top:5px;
+
+      font-size:11px;
+
+      color:#94a3b8;
+    }
+
+    /* ===================================================== */
+
+    .content{
+
+      padding:18px;
+    }
+
+    .scene-pills{
+
+      display:flex;
+
+      flex-wrap:wrap;
+
+      gap:10px;
+    }
+
+    .pill{
+
+      padding:7px 14px;
+
+      border-radius:999px;
+
+      background:#312e81;
+
+      color:#ddd6fe;
+
+      border:1px solid #7c3aed;
+
+      font-size:12px;
+
+      font-weight:600;
+    }
+
+    /* ===================================================== */
+
+    table{
+
+      width:100%;
+
+      border-collapse:collapse;
+    }
+
+    thead{
+
+      background:#111827;
+    }
+
+    th{
+
+      padding:12px;
+
+      text-align:left;
+
+      font-size:11px;
+
+      text-transform:uppercase;
+
+      color:#94a3b8;
+    }
+
+    td{
+
+      padding:14px 12px;
+
+      border-bottom:1px solid #334155;
+
+      font-size:13px;
+    }
+
+    tr:last-child td{
+
+      border-bottom:none;
+    }
+
+    tr:hover td{
+
+      background:#0f172a;
+    }
+
+    /* ===================================================== */
+
+    .class-wrap{
+
+      display:flex;
+
+      align-items:center;
+
+      gap:8px;
+    }
+
+    .class-dot{
+
+      width:10px;
+
+      height:10px;
+
+      border-radius:50%;
+    }
+
+    .count{
+
+      padding:3px 8px;
+
+      border-radius:7px;
+
+      background:#1e3a5f;
+
+      color:#60a5fa;
+
+      font-size:12px;
+
+      font-weight:700;
+    }
+
+    .bbox{
+
+      color:#cbd5e1;
+
+      font-family:monospace;
+    }
+
+    .seg{
+
+      color:#34d399;
+
+      font-family:monospace;
+
+      font-weight:700;
+    }
+
+    /* ===================================================== */
+
+    .semantic-box{
+
+      background:#111827;
+
+      border:1px solid #334155;
+
+      border-radius:14px;
+
+      padding:18px;
+
+      line-height:1.9;
+
+      color:#cbd5e1;
+
+      font-size:14px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- =================================================== -->
+  <!-- TOPBAR -->
+  <!-- =================================================== -->
+
+  <div class="topbar">
+
+    <div class="brand">
+
+      <div class="brand-icon">🛰️</div>
+
+      <div>
+
+        <div class="brand-title">
+          Segmentation Analysis Results
+        </div>
+
+        <div class="brand-sub">
+          {{ original_name }}
+        </div>
+
+      </div>
+
+    </div>
+
+    <a href="{% url 'index' %}"
+       class="btn">
+
+      ← Upload New Image
+
+    </a>
+
+  </div>
+
+  <!-- =================================================== -->
+  <!-- MAIN LAYOUT -->
+  <!-- =================================================== -->
+
+  <div class="layout">
+
+    <!-- ================================================= -->
+    <!-- LEFT IMAGE -->
+    <!-- ================================================= -->
+
+    <div class="card">
+
+      <div class="card-header">
+
+        <div class="card-title">
+          Detection + Segmentation Overlay
+        </div>
+
+        <div class="badge-wrap">
+
+          <div class="badge blue">
+            {{ total_objects }} Objects
+          </div>
+
+          <div class="badge purple">
+            {{ unique_classes }} Classes
+          </div>
+
+        </div>
+
+      </div>
+
+      <img class="annotated-img"
+           src="{{ annotated_url }}?v={{ total_objects }}"
+           alt="Segmented Output">
+
+    </div>
+
+    <!-- ================================================= -->
+    <!-- RIGHT PANEL -->
+    <!-- ================================================= -->
+
+    <div class="right-column">
+
+      <!-- =============================================== -->
+      <!-- STATS -->
+      <!-- =============================================== -->
+
+      <div class="stats">
+
+        <div class="stat-box">
+
+          <div class="stat-number">
+            {{ scene_labels|length }}
+          </div>
+
+          <div class="stat-label">
+            Scene Labels
+          </div>
+
+        </div>
+
+        <div class="stat-box">
+
+          <div class="stat-number">
+            {{ unique_classes }}
+          </div>
+
+          <div class="stat-label">
+            Object Classes
+          </div>
+
+        </div>
+
+        <div class="stat-box">
+
+          <div class="stat-number">
+            {{ total_objects }}
+          </div>
+
+          <div class="stat-label">
+            Total Objects
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- =============================================== -->
+      <!-- SCENE LABELS -->
+      <!-- =============================================== -->
+
+      <div class="card">
+
+        <div class="card-header">
+
+          <div class="card-title">
+            Scene Classification (DenseNet169 + GCN)
+          </div>
+
+        </div>
+
+        <div class="content">
+
+          <div class="scene-pills">
+
+            {% for lbl in scene_labels %}
+
+              <div class="pill">
+                {{ lbl }}
+              </div>
+
+            {% endfor %}
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- =============================================== -->
+      <!-- OBJECT TABLE -->
+      <!-- =============================================== -->
+
+      <div class="card">
+
+        <div class="card-header">
+
+          <div class="card-title">
+            Detection + Segmentation Statistics
+          </div>
+
+        </div>
+
+        <div>
+
+          <table>
+
+            <thead>
+
+              <tr>
+
+                <th>Class</th>
+
+                <th>Count</th>
+
+                <th>Bounding Box Area</th>
+
+                <th>Segmented Pixel Area</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              {% for obj in objects %}
+
+              <tr>
+
+                <td>
+
+                  <div class="class-wrap">
+
+                    <div class="class-dot"
+                         style="background:{{ obj.color }}">
+                    </div>
+
+                    {{ obj.label }}
+
+                  </div>
+
+                </td>
+
+                <td>
+
+                  <span class="count">
+                    {{ obj.count }}
+                  </span>
+
+                </td>
+
+                <td class="bbox">
+
+                  {{ obj.bbox_area }} px
+
+                </td>
+
+                <td class="seg">
+
+                  {{ obj.segmented_pixel_area }} px
+
+                </td>
+
+              </tr>
+
+              {% endfor %}
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+      <!-- =============================================== -->
+      <!-- SEMANTIC DESCRIPTION -->
+      <!-- =============================================== -->
+
+      <div class="card">
+
+        <div class="card-header">
+
+          <div class="card-title">
+            Semantic Description
+          </div>
+
+        </div>
+
+        <div class="content">
+
+          <div class="semantic-box">
+            <p>
+
+            {{ semantic_description }}
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
